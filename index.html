@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GameFinder PRO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Шрифт -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header glass-card">
+      <div class="brand">
+        <div class="brand-avatar">G</div>
+        <div class="brand-text">
+          <div class="brand-title" data-i18n="title">GameFinder PRO</div>
+          <div class="brand-subtitle" data-i18n="subtitle">Best video games catalog</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button class="lang-toggle" id="langToggle">EN</button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="icon-moon"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- FILTERS -->
+    <section class="filters glass-card">
+      <h2 class="section-title" data-i18n="searchTitle">Search game</h2>
+
+      <div class="filters-grid">
+        <!-- Search -->
+        <div class="filter-block search-block">
+          <label class="filter-label" for="searchInput" data-i18n="searchPlaceholderLabel">
+            Game name
+          </label>
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="searchInput"
+              autocomplete="off"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="Type game name..."
+            />
+            <!-- Подсказки -->
+            <ul id="searchSuggestions" class="suggestions-list"></ul>
+          </div>
+        </div>
+
+        <!-- Genre (custom select) -->
+        <div class="filter-block">
+          <label class="filter-label" data-i18n="genreLabel">Genre</label>
+          <div class="select-wrapper">
+            <button type="button" class="select-display" id="genreDisplay">
+              <span id="genreDisplayText">All genres</span>
+              <span class="select-arrow">▾</span>
+            </button>
+            <ul class="select-menu" id="genreMenu"></ul>
+            <select id="genreSelect" class="native-select"></select>
+          </div>
+        </div>
+
+        <!-- Platform (custom) -->
+        <div class="filter-block">
+          <label class="filter-label" data-i18n="platformLabel">Platform</label>
+          <div class="select-wrapper">
+            <button type="button" class="select-display" id="platformDisplay">
+              <span id="platformDisplayText">All platforms</span>
+              <span class="select-arrow">▾</span>
+            </button>
+            <ul class="select-menu" id="platformMenu"></ul>
+            <select id="platformSelect" class="native-select"></select>
+          </div>
+        </div>
+
+        <!-- Sort (custom) -->
+        <div class="filter-block">
+          <label class="filter-label" data-i18n="sortLabel">Sort by</label>
+          <div class="select-wrapper">
+            <button type="button" class="select-display" id="sortDisplay">
+              <span id="sortDisplayText">Popular</span>
+              <span class="select-arrow">▾</span>
+            </button>
+            <ul class="select-menu" id="sortMenu"></ul>
+            <select id="sortSelect" class="native-select"></select>
+          </div>
+        </div>
+
+        <!-- Rating (custom) -->
+        <div class="filter-block">
+          <label class="filter-label" data-i18n="ratingLabel">Min rating</label>
+          <div class="select-wrapper">
+            <button type="button" class="select-display" id="ratingDisplay">
+              <span id="ratingDisplayText">Any</span>
+              <span class="select-arrow">▾</span>
+            </button>
+            <ul class="select-menu" id="ratingMenu"></ul>
+            <select id="ratingSelect" class="native-select"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters-actions">
+        <div>
+          <button class="btn primary" id="applyFilters" data-i18n="applyBtn">Apply</button>
+          <button class="btn ghost" id="resetFilters" data-i18n="resetBtn">Reset</button>
+        </div>
+        <div class="results-info">
+          <span data-i18n="resultsLabel">Games on this page:</span>
+          <span id="resultsCount">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section class="favorites glass-card">
+      <div class="favorites-header">
+        <h2 class="section-title" data-i18n="favoritesTitle">Favorites</h2>
+        <button class="btn tiny ghost" id="clearFavorites" data-i18n="clearFavBtn">
+          Clear favorites
+        </button>
+      </div>
+      <p class="favorites-sub" data-i18n="favoritesSubtitle">
+        Games you starred ⭐
+      </p>
+      <div id="favoritesEmpty" class="favorites-empty" data-i18n="favoritesEmpty">
+        No favorite games yet.
+      </div>
+      <div id="favoritesList" class="games-grid favorites-grid"></div>
+    </section>
+
+    <!-- GAMES LIST -->
+    <section class="games glass-card">
+      <div class="games-header">
+        <h2 class="section-title" data-i18n="popularTitle">
+          Popular games
+        </h2>
+        <p class="section-subtitle" data-i18n="popularSubtitle">
+          The most popular games right now
+        </p>
+      </div>
+
+      <div id="gamesList" class="games-grid"></div>
+
+      <div class="pagination">
+        <button class="btn tiny ghost" id="prevPage">&larr;</button>
+        <span id="currentPage">1</span>
+        <button class="btn tiny ghost" id="nextPage">&rarr;</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL -->
+  <div id="gameModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content glass-card">
+      <button class="modal-close" id="closeModal">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
